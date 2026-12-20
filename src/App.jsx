@@ -12,8 +12,11 @@ const CO = {
   profileLabel: "Company Profile",
   address:
     "New No: 200, 1st Floor, G.S Mahal Near, Arcot Main Road, Eriyur, Alamelumangapuram, Sathuvachari, Vellore, Tamil Nadu 632009.",
+  kanchipuramAddress:
+    "No. 35A, V.C Paramasivam Street, Near Renugambal Temple, Kanchipuram - 631502.",
   mail: "greenpowersolution23@gmail.com",
-  phones: ["8072400478", "9003321139"],
+  phones: ["9003321139", "8072400478"],
+  landline: "044-46257011",
   gst: "33ATRPT3720E1ZM",
   pan: "ATRPT3720E",
 };
@@ -68,7 +71,7 @@ const SERVICES = [
   "Servicing and Repairing of Low Voltage and High Voltage Switchgears (ACB / VCB)",
   "Retrofit Solution of Low Voltage and High Voltage Panel and Switchgears",
   "Testing and Commissioning of Low Voltage and High Voltage Panels",
-  "Testing and Commissioning of CT, VT & Power Transformers",
+  "Testing and Commissioning of CT, PT & Power Transformers",
   "Maintenance and Testing of Switchyards",
   "Retrofit, Testing and Commissioning of Protection Relays",
   "Trouble Shooting and Correction of APFC Panels, All Type Meter Installation & Programming",
@@ -100,6 +103,39 @@ const SALES_PRODUCTS = [
   "AC Drives / Digital Soft Starters",
   "Smart Comm Digital Architecture / (PLC) & Human Machine Interface",
   "Power Quality Solutions – Components / AHF & ASVG",
+];
+
+const BRAND_LOGOS = [
+  { code: "ABB", name: "ABB", color: "#ff000f" },
+  { code: "LK", name: "Lauritz Knudsen Electrical & Automation (formerly L&T Switchgear)", color: "#0055a5" },
+  { code: "SIEMENS", name: "Siemens", color: "#009999" },
+  { code: "SE", name: "Schneider Electric", color: "#3dcd58" },
+  { code: "EATON", name: "Eaton", color: "#005eb8" },
+  { code: "HITACHI", name: "Hitachi Energy", color: "#e60027" },
+  { code: "CG", name: "CG Power & Industrial Solutions", color: "#1c4e9c" },
+  { code: "BHEL", name: "Bharat Heavy Electricals Limited (BHEL)", color: "#0072bc" },
+  { code: "GE", name: "GE Vernova T&D India", color: "#006f62" },
+  { code: "MITSUBISHI", name: "Mitsubishi Electric", color: "#e60012" },
+  { code: "TOSHIBA", name: "Toshiba Transmission & Distribution Systems", color: "#e61e1e" },
+  { code: "FUJI", name: "Fuji Electric", color: "#0068b7" },
+  { code: "legrand", name: "Legrand", color: "#ef3340" },
+  { code: "HAVELLS", name: "Havells", color: "#d71920" },
+  { code: "KEC", name: "Kirloskar Electric", color: "#007a3d" },
+  { code: "C&S", name: "C&S Electric", color: "#0055a2" },
+  { code: "BCH", name: "BCH Electric", color: "#d9232a" },
+  { code: "hager", name: "Hager", color: "#0070ba" },
+  { code: "socomec", name: "Socomec", color: "#004b93" },
+  { code: "CHINT", name: "Chint", color: "#0066b3" },
+  { code: "LS", name: "LS Electric", color: "#0b3d91" },
+  { code: "RITTAL", name: "Rittal", color: "#e20074" },
+  { code: "TRICOLITE", name: "Tricolite Electrical Industries", color: "#1f6fb2" },
+  { code: "LUCY", name: "Lucy Electric", color: "#004990" },
+  { code: "HYUNDAI", name: "Hyundai Electric", color: "#0057a8" },
+  { code: "Danfoss", name: "Danfoss", color: "#e2001a" },
+  { code: "TERASAKI", name: "Terasaki Electric", color: "#005baa" },
+  { code: "LOVATO", name: "Lovato Electric", color: "#0066b2" },
+  { code: "INDO ASIAN", name: "Indo Asian", color: "#ed1c24" },
+  { code: "HPL", name: "HPL Electric & Power", color: "#0054a6" },
 ];
 
 const HARMONIC_PARAGRAPHS = [
@@ -550,6 +586,7 @@ export default function App() {
   const c3 = useRef();
   const grid = useRef();
   const mqTrack = useRef();
+  const brandTrack = useRef();
   const a1 = useRef();
   const a2 = useRef();
   const a3 = useRef();
@@ -567,12 +604,12 @@ export default function App() {
       } else if (lb?.type === "gallery") {
         if (e.key === "ArrowRight") {
           setLb((cur) =>
-            cur?.type === "gallery" ? { type: "gallery", index: (cur.index % 10) + 1 } : cur
+            cur?.type === "gallery" ? { type: "gallery", index: (cur.index % 9) + 1 } : cur
           );
         } else if (e.key === "ArrowLeft") {
           setLb((cur) =>
             cur?.type === "gallery"
-              ? { type: "gallery", index: ((cur.index - 2 + 10) % 10) + 1 }
+              ? { type: "gallery", index: ((cur.index - 2 + 9) % 9) + 1 }
               : cur
           );
         }
@@ -628,11 +665,16 @@ export default function App() {
         ).toFixed(2)}vmax, 0)`;
       }
 
-      // Scroll-driven marquee (moves only while scrolling)
+      // Scroll-driven marquee & company logo scroll (moves only while scrolling)
       if (mqTrack.current) {
         const half = mqTrack.current.scrollWidth / 2 || 1;
         const shift = (scrollY * 0.45) % half;
         mqTrack.current.style.transform = `translate3d(${-shift}px,0,0)`;
+      }
+      if (brandTrack.current) {
+        const half = brandTrack.current.scrollWidth / 2 || 1;
+        const shift = (scrollY * 0.55) % half;
+        brandTrack.current.style.transform = `translate3d(${-shift}px,0,0)`;
       }
 
       const pe = pin.current;
@@ -661,8 +703,8 @@ export default function App() {
         track.current.style.transform = `translate3d(${(-k * travel).toFixed(1)}px,0,0)`;
         if (galFill.current) galFill.current.style.transform = `scaleX(${Math.max(0.08, k)})`;
         if (galCount.current) {
-          const idx = Math.min(10, Math.max(1, Math.round(k * 9) + 1));
-          galCount.current.textContent = `${String(idx).padStart(2, "0")} / 10`;
+          const idx = Math.min(9, Math.max(1, Math.round(k * 8) + 1));
+          galCount.current.textContent = `${String(idx).padStart(2, "0")} / 09`;
         }
       }
 
@@ -756,8 +798,9 @@ export default function App() {
         </nav>
 
         <div className="navr">
-          <a className="btn sm" href={`tel:+91${CO.phones[0]}`}>
-            Call now
+          <a className="btn sm nav-call" href={`tel:+91${CO.phones[0]}`} aria-label={`Call now ${CO.phones[0]}`}>
+            <span className="call-full">Call now · {CO.phones[0]}</span>
+            <span className="call-short">{CO.phones[0]}</span>
           </a>
           <button
             type="button"
@@ -943,6 +986,45 @@ export default function App() {
               ))}
             </div>
 
+            <div className="svc-partner glass rv">
+              <img
+                src="/assets/lk.jpg"
+                alt="L&T Switchgear Business is now Lauritz Knudsen Electrical & Automation"
+              />
+              <div>
+                <span className="eyebrow">Approved Service Center</span>
+                <h3>L&amp;T Switchgear Business is now Lauritz Knudsen Electrical &amp; Automation</h3>
+                <p>
+                  Servicing &amp; AMC of LV &amp; MV Switchgear, Retrofitting of LV &amp; MV
+                  Switchgear &amp; MCC, PCC Panels, Drives &amp; AHF Panel Commissioning &amp;
+                  Repairing.
+                </p>
+              </div>
+            </div>
+
+            <div className="brand-strip rv" aria-label="Electrical & Automation Brands We Deal With">
+              <div className="brand-strip-head">
+                <span className="eyebrow">OEM &amp; Brand Portfolio</span>
+                <h3>Electrical &amp; Automation Brands We Supply &amp; Support</h3>
+              </div>
+              <div className="brand-marquee">
+                <div className="brand-track" ref={brandTrack}>
+                  {[...BRAND_LOGOS, ...BRAND_LOGOS].map((b, i) => (
+                    <div className="brand-card" key={`${b.name}-${i}`}>
+                      <span
+                        className="brand-badge"
+                        style={{ "--brand-accent": b.color }}
+                        aria-hidden="true"
+                      >
+                        {b.code}
+                      </span>
+                      <span className="brand-name">{b.name}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <div className="scope">
               <div className="scope-h rv">
                 <span className="eyebrow">Execution &amp; AMC</span>
@@ -1059,7 +1141,7 @@ export default function App() {
                 <h2 className="gal-h">Our Gallery</h2>
               </div>
               <div className="gal-meta" aria-hidden="true">
-                <span ref={galCount}>01 / 10</span>
+                <span ref={galCount}>01 / 09</span>
                 <div className="gal-prog">
                   <i ref={galFill} />
                 </div>
@@ -1067,12 +1149,12 @@ export default function App() {
             </div>
 
             <div className="track" ref={track}>
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
                 <figure
                   key={n}
                   role="button"
                   tabIndex={0}
-                  aria-label={`View site photo ${n} of 10`}
+                  aria-label={`View site photo ${n} of 9`}
                   onClick={() => setLb({ type: "gallery", index: n })}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -1086,7 +1168,7 @@ export default function App() {
                     src={`/assets/g${n}.jpg`}
                     alt={`Green Power Solution engineers on site ${n}`}
                   />
-                  <figcaption>{String(n).padStart(2, "0")} / 10</figcaption>
+                  <figcaption>{String(n).padStart(2, "0")} / 09</figcaption>
                 </figure>
               ))}
             </div>
@@ -1132,30 +1214,52 @@ export default function App() {
                 d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"
                 i={0}
               >
-                <p>{CO.address}</p>
-                <a
-                  className="lnk"
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    CO.address
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Get directions
-                </a>
+                <div className="addr-list">
+                  <div className="addr-item">
+                    <b>Head Office (Vellore):</b>
+                    <p>{CO.address}</p>
+                    <a
+                      className="lnk"
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        CO.address
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Get directions (Vellore)
+                    </a>
+                  </div>
+                  <div className="addr-item">
+                    <b>Branch Office (Kanchipuram):</b>
+                    <p>{CO.kanchipuramAddress}</p>
+                    <a
+                      className="lnk"
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        CO.kanchipuramAddress
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Get directions (Kanchipuram)
+                    </a>
+                  </div>
+                </div>
               </Row>
 
               <Row
-                label="Mobile"
+                label="Mobile & Landline"
                 d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
                 i={1}
               >
                 <div className="chips">
-                  {CO.phones.map((p) => (
+                  {CO.phones.map((p, idx) => (
                     <a key={p} href={`tel:+91${p}`}>
-                      {p}
+                      {idx === 0 ? `${p} (Main)` : p}
                     </a>
                   ))}
+                  <a href={`tel:${CO.landline.replace(/[^0-9]/g, "")}`}>
+                    Landline: {CO.landline}
+                  </a>
                 </div>
               </Row>
 
@@ -1231,14 +1335,14 @@ export default function App() {
                     onClick={() =>
                       setLb({
                         type: "gallery",
-                        index: ((lb.index - 2 + 10) % 10) + 1,
+                        index: ((lb.index - 2 + 9) % 9) + 1,
                       })
                     }
                   >
                     ← Prev
                   </button>
                   <span>
-                    Site Photo {String(lb.index).padStart(2, "0")} / 10
+                    Site Photo {String(lb.index).padStart(2, "0")} / 09
                   </span>
                   <button
                     type="button"
@@ -1246,7 +1350,7 @@ export default function App() {
                     onClick={() =>
                       setLb({
                         type: "gallery",
-                        index: (lb.index % 10) + 1,
+                        index: (lb.index % 9) + 1,
                       })
                     }
                   >
