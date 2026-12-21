@@ -189,8 +189,28 @@ const NAV = [
   ["vision", "Vision"],
   ["services", "Services"],
   ["products", "Products"],
+  ["key-customers", "Key Customer"],
   ["gallery", "Gallery"],
   ["contact", "Contact"],
+];
+
+const KEY_CUSTOMERS = [
+  {
+    title: "Industrial & Manufacturing Units",
+    desc: "LV & HV switchgear supply, breaker retrofits, testing, commissioning and preventive maintenance.",
+  },
+  {
+    title: "Commercial & Institutional Facilities",
+    desc: "Distribution boards, protection relays, multifunction metering and reliable electrical infrastructure.",
+  },
+  {
+    title: "Automation & Drive Integrators",
+    desc: "AC drives, digital soft starters, PLC & HMI smart communication architecture and control panel wiring.",
+  },
+  {
+    title: "AMC & Power Quality Clients",
+    desc: "Annual Maintenance Contracts (AMC), APFC & AHF troubleshooting, thermal imaging and harmonic study solutions.",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -586,7 +606,9 @@ export default function App() {
   const c3 = useRef();
   const grid = useRef();
   const mqTrack = useRef();
+  const brandMarquee = useRef();
   const brandTrack = useRef();
+  const brandPauseUntil = useRef(0);
   const a1 = useRef();
   const a2 = useRef();
   const a3 = useRef();
@@ -665,16 +687,11 @@ export default function App() {
         ).toFixed(2)}vmax, 0)`;
       }
 
-      // Scroll-driven marquee & company logo scroll (moves only while scrolling)
+      // Scroll-driven marquee (moves only while scrolling)
       if (mqTrack.current) {
         const half = mqTrack.current.scrollWidth / 2 || 1;
         const shift = (scrollY * 0.45) % half;
         mqTrack.current.style.transform = `translate3d(${-shift}px,0,0)`;
-      }
-      if (brandTrack.current) {
-        const half = brandTrack.current.scrollWidth / 2 || 1;
-        const shift = (scrollY * 0.55) % half;
-        brandTrack.current.style.transform = `translate3d(${-shift}px,0,0)`;
       }
 
       const pe = pin.current;
@@ -764,6 +781,99 @@ export default function App() {
     return () => io.disconnect();
   }, [cat]);
 
+  /* OEM & Brand Portfolio: seamless auto-scroll + manual drag/swipe/wheel scroll */
+  useEffect(() => {
+    const box = brandMarquee.current;
+    const tr = brandTrack.current;
+    if (!box || !tr) return;
+
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let paused = false;
+    let dragging = false;
+    let startX = 0;
+    let startLeft = 0;
+    let raf = 0;
+    let last = performance.now();
+
+    const step = (now) => {
+      const dt = Math.min(now - last, 50);
+      last = now;
+      if (!paused && !dragging && !reduce && now >= brandPauseUntil.current) {
+        const half = tr.scrollWidth / 2;
+        if (half > 0) {
+          box.scrollLeft += dt * 0.055;
+          if (box.scrollLeft >= half) box.scrollLeft -= half;
+        }
+      }
+      raf = requestAnimationFrame(step);
+    };
+
+    const onEnter = () => {
+      paused = true;
+    };
+    const onLeave = () => {
+      paused = false;
+      dragging = false;
+      box.classList.remove("dragging");
+    };
+    const onDown = (e) => {
+      if (e.pointerType === "touch") {
+        paused = true;
+        return;
+      }
+      dragging = true;
+      paused = true;
+      startX = e.clientX;
+      startLeft = box.scrollLeft;
+      box.classList.add("dragging");
+    };
+    const onMove = (e) => {
+      if (!dragging) return;
+      box.scrollLeft = startLeft - (e.clientX - startX);
+    };
+    const onUp = () => {
+      dragging = false;
+      paused = false;
+      box.classList.remove("dragging");
+    };
+    const onScrollWrap = () => {
+      const half = tr.scrollWidth / 2;
+      if (half > 0 && box.scrollLeft >= half) {
+        box.scrollLeft -= half;
+      }
+    };
+
+    box.addEventListener("pointerenter", onEnter);
+    box.addEventListener("pointerleave", onLeave);
+    box.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    box.addEventListener("scroll", onScrollWrap, { passive: true });
+    raf = requestAnimationFrame(step);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      box.removeEventListener("pointerenter", onEnter);
+      box.removeEventListener("pointerleave", onLeave);
+      box.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      box.removeEventListener("scroll", onScrollWrap);
+    };
+  }, []);
+
+  const nudgeBrands = (dir) => {
+    const box = brandMarquee.current;
+    const tr = brandTrack.current;
+    if (!box || !tr) return;
+    brandPauseUntil.current = performance.now() + 800;
+    const half = tr.scrollWidth / 2;
+    if (dir < 0 && box.scrollLeft < 300 && half > 0) {
+      box.scrollLeft += half;
+    }
+    box.scrollBy({ left: dir * 280, behavior: "smooth" });
+  };
+
   const list = PRODUCTS.filter((p) => cat === "All" || p[2] === cat);
 
   return (
@@ -787,6 +897,11 @@ export default function App() {
           <img src="/assets/logo.png" alt="Green Power Solution logo" />
           <span className="brand-full">{CO.name}</span>
           <span className="brand-short">{CO.shortName}</span>
+          <img
+            className="brand-lk"
+            src="/assets/lk.jpg"
+            alt="L&T Switchgear is now Lauritz Knudsen"
+          />
         </a>
 
         <nav aria-label="Primary">
@@ -798,10 +913,6 @@ export default function App() {
         </nav>
 
         <div className="navr">
-          <a className="btn sm nav-call" href={`tel:+91${CO.phones[0]}`} aria-label={`Call now ${CO.phones[0]}`}>
-            <span className="call-full">Call now · {CO.phones[0]}</span>
-            <span className="call-short">{CO.phones[0]}</span>
-          </a>
           <button
             type="button"
             className={"burger" + (menu ? " open" : "")}
@@ -1004,10 +1115,28 @@ export default function App() {
 
             <div className="brand-strip rv" aria-label="Electrical & Automation Brands We Deal With">
               <div className="brand-strip-head">
-                <span className="eyebrow">OEM &amp; Brand Portfolio</span>
-                <h3>Electrical &amp; Automation Brands We Supply &amp; Support</h3>
+                <div>
+                  <span className="eyebrow">OEM &amp; Brand Portfolio</span>
+                  <h3>Electrical &amp; Automation Brands We Supply &amp; Support</h3>
+                </div>
+                <div className="brand-ctrls">
+                  <button
+                    type="button"
+                    aria-label="Scroll brands left"
+                    onClick={() => nudgeBrands(-1)}
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Scroll brands right"
+                    onClick={() => nudgeBrands(1)}
+                  >
+                    ›
+                  </button>
+                </div>
               </div>
-              <div className="brand-marquee">
+              <div className="brand-marquee" ref={brandMarquee} tabIndex={0}>
                 <div className="brand-track" ref={brandTrack}>
                   {[...BRAND_LOGOS, ...BRAND_LOGOS].map((b, i) => (
                     <div className="brand-card" key={`${b.name}-${i}`}>
@@ -1110,6 +1239,34 @@ export default function App() {
                   <h3>{n}</h3>
                   <span>{c}</span>
                 </Tilt>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* KEY CUSTOMER */}
+        <section id="key-customers" className="sec">
+          <div className="wrap">
+            <span className="eyebrow rv">Clientele &amp; Sectors Served</span>
+            <h2 className="rv">Key Customer</h2>
+            <p className="intro rv">
+              Trusted across Vellore, Kanchipuram and industrial corridors in Tamil Nadu for
+              Lauritz Knudsen (L&amp;T Switchgear) electrical supply, switchgear servicing,
+              retrofitting, harmonic studies and Annual Maintenance Contracts.
+            </p>
+            <div className="kc-grid">
+              {KEY_CUSTOMERS.map((item, i) => (
+                <div
+                  key={item.title}
+                  className="glass pad kc-card rv"
+                  style={{ "--d": `${(i % 2) * 80}ms` }}
+                >
+                  <span className="svc-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
               ))}
             </div>
           </div>
