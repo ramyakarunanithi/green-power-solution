@@ -196,20 +196,156 @@ const NAV = [
 
 const KEY_CUSTOMERS = [
   {
-    title: "Industrial & Manufacturing Units",
-    desc: "LV & HV switchgear supply, breaker retrofits, testing, commissioning and preventive maintenance.",
+    id: 1,
+    name: "ICF Furnishing / Shell",
+    sub: "Villivakkam",
+    color: "#1b3f8b",
+    type: "rail",
+    mark: "ICF",
   },
   {
-    title: "Commercial & Institutional Facilities",
-    desc: "Distribution boards, protection relays, multifunction metering and reliable electrical infrastructure.",
+    id: 2,
+    name: "CMRL",
+    sub: "Chennai Metro Rail",
+    color: "#00798c",
+    type: "metro",
+    mark: "CMRL",
   },
   {
-    title: "Automation & Drive Integrators",
-    desc: "AC drives, digital soft starters, PLC & HMI smart communication architecture and control panel wiring.",
+    id: 3,
+    name: "Kamaraj Port",
+    sub: "Ennore",
+    color: "#0a4c86",
+    type: "port",
+    mark: "KPL",
   },
   {
-    title: "AMC & Power Quality Clients",
-    desc: "Annual Maintenance Contracts (AMC), APFC & AHF troubleshooting, thermal imaging and harmonic study solutions.",
+    id: 4,
+    name: "Malladi Drugs & Pharmaceuticals Pvt Ltd",
+    sub: "Unit 1, Unit 2 & Unit 3",
+    color: "#0f7a45",
+    type: "pharma",
+    mark: "MDPL",
+  },
+  {
+    id: 5,
+    name: "Flender",
+    sub: "Industrial Drives & Gear Systems",
+    color: "#c8102e",
+    type: "gear",
+    mark: "FLENDER",
+  },
+  {
+    id: 6,
+    name: "Lotus Footwear Enterprises Pvt Ltd",
+    sub: "Unit 1 & Unit 2 (LU1, LU2, EW1)",
+    color: "#b8295c",
+    type: "lotus",
+    mark: "LOTUS",
+  },
+  {
+    id: 7,
+    name: "India Thindivanam Footwear Pvt Ltd",
+    sub: "TD1",
+    color: "#1d4ed8",
+    type: "wing",
+    mark: "ITF",
+  },
+  {
+    id: 8,
+    name: "Thirumalai Chemicals",
+    sub: "Industrial Petrochemicals",
+    color: "#0369a1",
+    type: "chem",
+    mark: "TCL",
+  },
+  {
+    id: 9,
+    name: "Brakes India Pvt Ltd",
+    sub: "Sholinghur",
+    color: "#b91c1c",
+    type: "rotor",
+    mark: "BRAKES INDIA",
+  },
+  {
+    id: 10,
+    name: "Tidel Neo",
+    sub: "Vellore",
+    color: "#0f766e",
+    type: "tower",
+    mark: "TIDEL",
+  },
+  {
+    id: 11,
+    name: "Jailani Beevi Agro Food",
+    sub: "Vandavasi",
+    color: "#15803d",
+    type: "agro",
+    mark: "JB AGRO",
+  },
+  {
+    id: 12,
+    name: "Meenakshi College of Engineering",
+    sub: "Academic Institution",
+    color: "#7c2d12",
+    type: "crest",
+    mark: "MCE",
+  },
+  {
+    id: 13,
+    name: "Hyundai",
+    sub: "Automotive Manufacturing",
+    color: "#002c5f",
+    type: "hyundai",
+    mark: "HYUNDAI",
+  },
+  {
+    id: 14,
+    name: "Appasamy Associates Pvt Ltd",
+    sub: "Pondicherry",
+    color: "#0284c7",
+    type: "optics",
+    mark: "AAPL",
+  },
+  {
+    id: 15,
+    name: "Motherson Polymer Solutions",
+    sub: "Oragadam",
+    color: "#dc2626",
+    type: "motherson",
+    mark: "MOTHERSON",
+  },
+  {
+    id: 16,
+    name: "KIML",
+    sub: "Oragadam",
+    color: "#1e40af",
+    type: "hex",
+    mark: "KIML",
+  },
+  {
+    id: 17,
+    name: "Motherson Elastomer",
+    sub: "Oragadam",
+    color: "#991b1b",
+    type: "motherson",
+    mark: "MOTHERSON",
+  },
+  {
+    id: 18,
+    name: "Nippon Steel",
+    sub: "Oragadam",
+    color: "#0f3d7a",
+    type: "steel",
+    mark: "NIPPON",
+  },
+  {
+    id: 19,
+    name: "ArcelorMittal Nippon Steel",
+    sub: "Oragadam",
+    color: "#ea580c",
+    type: "amns",
+    mark: "AM/NS",
   },
 ];
 
@@ -566,6 +702,156 @@ function Tilt({ children, className, onClick }) {
   );
 }
 
+function CustomerMark({ type, color, mark }) {
+  const icon = () => {
+    switch (type) {
+      case "rail":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="24" cy="24" r="14" />
+            <circle cx="24" cy="24" r="6" />
+            <path d="M24 10v8M24 30v8M10 24h8M30 24h8M14 38h20" />
+          </g>
+        );
+      case "metro":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="13" y="10" width="22" height="24" rx="5" />
+            <path d="M13 24h22M18 34l-3 5M30 34l3 5" />
+            <circle cx="19" cy="29" r="1.5" fill={color} />
+            <circle cx="29" cy="29" r="1.5" fill={color} />
+          </g>
+        );
+      case "port":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="24" cy="14" r="3" />
+            <path d="M24 17v18M17 21h14M13 28c2 5 6 7 11 7s9-2 11-7M10 38c4-2 8-2 14 0s10 2 14 0" />
+          </g>
+        );
+      case "pharma":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="24,8 37,16 37,32 24,40 11,32 11,16" />
+            <path d="M24 17v14M17 24h14" />
+          </g>
+        );
+      case "gear":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="24" cy="24" r="11" />
+            <circle cx="24" cy="24" r="4" />
+            <path d="M24 9v4M24 35v4M9 24h4M35 24h4M13.5 13.5l3 3M31.5 31.5l3 3M34.5 13.5l-3 3M16.5 31.5l-3 3" />
+          </g>
+        );
+      case "lotus":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M24 10c4 5 5 11 0 18-5-7-4-13 0-18z" />
+            <path d="M24 28c-6-2-11-7-12-13 5 1 10 5 12 13z" />
+            <path d="M24 28c6-2 11-7 12-13-5 1-10 5-12 13z" />
+            <path d="M12 34c4 2 8 3 12 3s8-1 12-3" />
+          </g>
+        );
+      case "wing":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M10 30c6-9 16-14 28-14-4 6-10 10-18 11l12 6H12z" />
+          </g>
+        );
+      case "chem":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="24,9 36,16 36,30 24,37 12,30 12,16" />
+            <circle cx="24" cy="23" r="5" />
+            <path d="M24 9v9M36 30l-7.5-4.3M12 30l7.5-4.3" />
+          </g>
+        );
+      case "rotor":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="24" cy="24" r="14" />
+            <circle cx="24" cy="24" r="5" />
+            <path d="M33 13a14 14 0 0 1 4 14l-5-1.5" strokeWidth="3" />
+          </g>
+        );
+      case "tower":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 38V14l10-4v28M22 18l14 4v16M10 38h28M16 19h2M16 25h2M28 25h3M28 31h3" />
+          </g>
+        );
+      case "agro":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M24 38V14" />
+            <path d="M24 22c-6-1-10-5-10-10 5 1 9 4 10 10z" />
+            <path d="M24 28c6-1 10-5 10-10-5 1-9 4-10 10z" />
+            <path d="M13 38h22" />
+          </g>
+        );
+      case "crest":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 12h24v12c0 8-12 14-12 14s-12-6-12-14V12z" />
+            <path d="M17 20l7-3 7 3-7 3-7-3zM24 23v7" />
+          </g>
+        );
+      case "hyundai":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <ellipse cx="24" cy="24" rx="16" ry="11" />
+            <path d="M18 17l-3 14M33 17l-3 14M16.5 24h15" />
+          </g>
+        );
+      case "optics":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 24s6-10 15-10 15 10 15 10-6 10-15 10S9 24 9 24z" />
+            <circle cx="24" cy="24" r="4.5" />
+          </g>
+        );
+      case "motherson":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M11 34V15l7 10 6-10 6 10 7-10v19" />
+          </g>
+        );
+      case "hex":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="16,11 32,11 39,24 32,37 16,37 9,24" />
+            <path d="M19 18v12M19 24l9-6M19 24l9 6" />
+          </g>
+        );
+      case "steel":
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M13 13h22M13 35h22M19 13v22M29 13v22" />
+            <path d="M11 24h26" strokeOpacity="0.45" />
+          </g>
+        );
+      default:
+        return (
+          <g fill="none" stroke={color} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M11 31c5-11 21-11 26 0" />
+            <path d="M14 23l10-9 10 9" />
+            <path d="M10 35h28" />
+          </g>
+        );
+    }
+  };
+
+  return (
+    <div className="kc-logo" style={{ "--kc-accent": color }} aria-hidden="true">
+      <svg viewBox="0 0 48 48" className="kc-svg">
+        {icon()}
+      </svg>
+      <span className="kc-mark">{mark}</span>
+    </div>
+  );
+}
+
 function Row({ label, d, i, children }) {
   return (
     <div className="crow rv" style={{ "--d": `${i * 80}ms` }}>
@@ -899,8 +1185,8 @@ export default function App() {
           <span className="brand-short">{CO.shortName}</span>
           <img
             className="brand-lk"
-            src="/assets/lk.jpg"
-            alt="L&T Switchgear is now Lauritz Knudsen"
+            src="/assets/lk-badge.png"
+            alt="Lauritz Knudsen Electrical & Automation"
           />
         </a>
 
@@ -1088,7 +1374,14 @@ export default function App() {
             <h2 className="rv">Our Services</h2>
             <div className="svc">
               {SERVICES.map((s, i) => (
-                <div className="svc-i rv" key={s} style={{ "--d": `${(i % 3) * 80}ms` }}>
+                <div
+                  className="svc-i rv"
+                  key={s}
+                  style={{
+                    "--d": `${(i % 3) * 80}ms`,
+                    "--svc-bg": `url('/assets/svc-${i + 1}.jpg')`,
+                  }}
+                >
                   <span className="svc-num" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -1247,25 +1540,24 @@ export default function App() {
         {/* KEY CUSTOMER */}
         <section id="key-customers" className="sec">
           <div className="wrap">
-            <span className="eyebrow rv">Clientele &amp; Sectors Served</span>
+            <span className="eyebrow rv">Clientele &amp; Trusted Partnerships</span>
             <h2 className="rv">Key Customer</h2>
             <p className="intro rv">
-              Trusted across Vellore, Kanchipuram and industrial corridors in Tamil Nadu for
-              Lauritz Knudsen (L&amp;T Switchgear) electrical supply, switchgear servicing,
-              retrofitting, harmonic studies and Annual Maintenance Contracts.
+              Proudly serving 19+ leading industrial, infrastructure, automotive, healthcare,
+              chemical, footwear and institutional customers across Tamil Nadu and Pondicherry.
             </p>
             <div className="kc-grid">
-              {KEY_CUSTOMERS.map((item, i) => (
+              {KEY_CUSTOMERS.map((c, i) => (
                 <div
-                  key={item.title}
-                  className="glass pad kc-card rv"
-                  style={{ "--d": `${(i % 2) * 80}ms` }}
+                  key={c.id}
+                  className="glass kc-card rv"
+                  style={{ "--d": `${(i % 4) * 60}ms` }}
                 >
-                  <span className="svc-num" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
+                  <CustomerMark type={c.type} color={c.color} mark={c.mark} />
+                  <div className="kc-info">
+                    <h3>{c.name}</h3>
+                    <span>{c.sub}</span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -1411,7 +1703,7 @@ export default function App() {
                 <div className="chips">
                   {CO.phones.map((p, idx) => (
                     <a key={p} href={`tel:+91${p}`}>
-                      {idx === 0 ? `${p} (Main)` : p}
+                      {idx === 0 ? `${p} (Primary Number)` : p}
                     </a>
                   ))}
                   <a href={`tel:${CO.landline.replace(/[^0-9]/g, "")}`}>
